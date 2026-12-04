@@ -1,0 +1,4 @@
+@EndUserText.label: 'e-Invoice billing type configuration'
+define service ZUI_EINV_BTCFG {
+  expose ZC_EINV_BTCFG as BillingTypeConfig;
+}

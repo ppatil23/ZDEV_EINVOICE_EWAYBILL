@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Dashboard - E-Invoice and E-Way Bill"
+  },
+  "ui5AppDetails": {
+    "appId": "einvoiceewaybillcockpit"
+  },
+  "navigation": {
+    "targetMappingId": "ZEINVEWAYBILL_UI5R_TM",
+    "semanticObject": "einvoiceewaybill",
+    "action": "workflow",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZEINVEWAYBILL_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Dashboard - E-Invoice and E-Way Bill"
+      }
+    }
+  ]
+}

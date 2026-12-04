@@ -1,0 +1,8 @@
+@EndUserText.label: 'Service Defination For EINVOICE EWAYBILL'
+define service ZSD_EINVOICE_EWAYBILL {
+  expose I_CompanyCodeStdVH;
+  expose I_PlantStdVH;
+  expose I_SalesOrganizationStdVH;
+  expose ZI_EINVOICE_EWAYBILL_DETAILS;
+  expose ZI_TRANSPORTER_VH            as ZI_TRANSPORTER_VH;
+}

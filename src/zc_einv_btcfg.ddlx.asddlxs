@@ -1,0 +1,62 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName:       'Billing Type Configuration',
+    typeNamePlural: 'Billing Type Configurations',
+    title:          { type: #STANDARD, value: 'CustomBillingType' },
+    description:    { type: #STANDARD, value: 'SalesOrganization' }
+  },
+  presentationVariant: [{ sortOrder: [ { by: 'CompanyCode', direction: #ASC }, { by: 'CustomBillingType', direction: #ASC } ],
+                          visualizations: [{ type: #AS_LINEITEM }] }]
+}
+annotate view ZC_EINV_BTCFG with
+{
+  @UI.facet: [
+    { id: 'Keys',     purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Keys',     label: 'Key',               position: 10 },
+    { id: 'Pricing',  purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Pricing',  label: 'Condition Types',   position: 20 },
+    { id: 'EInvoice', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'EInvoice', label: 'e-Invoice',         position: 30 },
+    { id: 'Flags',    purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Flags',    label: 'Flags',             position: 40 },
+    { id: 'Admin',    purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Admin',    label: 'Administrative Data', position: 50 }
+  ]
+
+  @UI: { lineItem: [{ position: 10, importance: #HIGH }], selectionField: [{ position: 10 }], fieldGroup: [{ qualifier: 'Keys', position: 10 }] }
+  CompanyCode;
+  @UI: { lineItem: [{ position: 20, importance: #HIGH }], selectionField: [{ position: 20 }], fieldGroup: [{ qualifier: 'Keys', position: 20 }] }
+  SalesOrganization;
+  @UI: { lineItem: [{ position: 30, importance: #HIGH }], selectionField: [{ position: 30 }], fieldGroup: [{ qualifier: 'Keys', position: 30 }] }
+  CustomBillingType;
+  @UI: { lineItem: [{ position: 100, importance: #MEDIUM }], selectionField: [{ position: 40 }], fieldGroup: [{ qualifier: 'Keys', position: 40 }] }
+  DistributionChannel;
+
+  @UI: { lineItem: [{ position: 40 }], fieldGroup: [{ qualifier: 'Pricing', position: 10 }] }
+  ConditionType;
+  @UI: { lineItem: [{ position: 50 }], fieldGroup: [{ qualifier: 'Pricing', position: 20 }] }
+  DiscountConditionType;
+  @UI: { lineItem: [{ position: 60 }], fieldGroup: [{ qualifier: 'Pricing', position: 30 }] }
+  OtherConditionType;
+
+  @UI: { lineItem: [{ position: 70, importance: #HIGH }], selectionField: [{ position: 50 }], fieldGroup: [{ qualifier: 'EInvoice', position: 10 }] }
+  DocumentType;
+  @UI: { lineItem: [{ position: 80, importance: #HIGH }], selectionField: [{ position: 60 }], fieldGroup: [{ qualifier: 'EInvoice', position: 20 }] }
+  Category;
+  @UI: { lineItem: [{ position: 90 }], fieldGroup: [{ qualifier: 'EInvoice', position: 30 }] }
+  ExportCategory;
+
+  @UI: { lineItem: [{ position: 110 }], fieldGroup: [{ qualifier: 'Flags', position: 10 }] }
+  TriangularDeal;
+  @UI: { lineItem: [{ position: 120 }], fieldGroup: [{ qualifier: 'Flags', position: 20 }] }
+  CancellationFlag;
+  @UI: { lineItem: [{ position: 130 }], fieldGroup: [{ qualifier: 'Flags', position: 30 }] }
+  FocBillingTypeFlag;
+
+  @UI: { fieldGroup: [{ qualifier: 'Admin', position: 10 }] }
+  CreatedBy;
+  @UI: { fieldGroup: [{ qualifier: 'Admin', position: 20 }] }
+  CreatedAt;
+  @UI: { fieldGroup: [{ qualifier: 'Admin', position: 30 }] }
+  LastChangedBy;
+  @UI: { fieldGroup: [{ qualifier: 'Admin', position: 40 }] }
+  LastChangedAt;
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

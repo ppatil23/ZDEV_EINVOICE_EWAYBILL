@@ -1,0 +1,54 @@
+managed implementation in class zbp_r_einv_btcfg unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_EINV_BTCFG alias BillingTypeConfig
+persistent table zeinv_btcfg
+draft table zeinv_btcfg_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  // all business fields are key: they can be entered on create only (to change a row: delete it and create a new one)
+  field ( mandatory : create, readonly : update ) CompanyCode, SalesOrganization, CustomBillingType, DocumentType;
+  field ( readonly : update ) DistributionChannel, ConditionType, DiscountConditionType, OtherConditionType,
+                              Category, ExportCategory, TriangularDeal, CancellationFlag, FocBillingTypeFlag;
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LocalLastChangedAt, LastChangedAt;
+
+  create;
+  update;
+  delete;
+
+  validation validateConfig on save { create; }
+
+  // Mass create/update from Excel (rows parsed in the Fiori app, validated here)
+  static action uploadExcel parameter ZD_EINV_BTCFG_UPL_P result [0..*] ZD_EINV_BTCFG_UPL_R;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare { validation validateConfig; }
+
+  mapping for zeinv_btcfg
+  {
+    CompanyCode           = company_code;
+    SalesOrganization     = sales_org;
+    CustomBillingType     = billing_type;
+    DistributionChannel   = distribution_channel;
+    ConditionType         = condition_type;
+    DiscountConditionType = discount_condition_type;
+    OtherConditionType    = other_condition_type;
+    DocumentType          = document_type;
+    Category              = category;
+    ExportCategory        = export_category;
+    TriangularDeal        = triangular_deal;
+    CancellationFlag      = cancellation_flag;
+    FocBillingTypeFlag    = foc_billing_type_flag;
+    CreatedBy             = created_by;
+    CreatedAt             = created_at;
+    LastChangedBy         = last_changed_by;
+    LocalLastChangedAt    = local_last_changed_at;
+    LastChangedAt         = last_changed_at;
+  }
+}
